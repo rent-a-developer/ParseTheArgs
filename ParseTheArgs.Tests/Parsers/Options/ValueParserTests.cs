@@ -101,20 +101,20 @@ namespace ParseTheArgs.Tests.Parsers.Options
             result.Should().Be(new DateTime(2020, 12, 31, 23, 59, 59));
         }
 
-        [Test(Description = "TryParseDateTime throw an exception when the given value is an empty string.")]
-        public void TryParseDateTime_ValueIsEmptyOrWhitespace_ShouldThrowException()
+        [Test(Description = "TryParseDateTime should return false when the given value is empty or blank.")]
+        public void TryParseDateTime_ValueIsEmptyOrWhitespace_ShouldReturnFalse()
         {
             var parser = new ValueParser();
 
             parser
-                .Invoking(a => a.TryParseDateTime("", null, new CultureInfo("en-US"), DateTimeStyles.None, out var result))
+                .TryParseDateTime("", null, new CultureInfo("en-US"), DateTimeStyles.None, out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
 
             parser
-                .Invoking(a => a.TryParseDateTime(" ", null, new CultureInfo("en-US"), DateTimeStyles.None, out var result))
+                .TryParseDateTime(" ", null, new CultureInfo("en-US"), DateTimeStyles.None, out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
         }
 
         [Test(Description = "TryParseDateTime throw an exception when the given value is null.")]
@@ -193,20 +193,20 @@ namespace ParseTheArgs.Tests.Parsers.Options
             result.Should().Be(-1M);
         }
 
-        [Test(Description = "TryParseDecimal throw an exception when the given value is an empty string.")]
-        public void TryParseDecimal_ValueIsEmptyOrWhitespace_ShouldThrowException()
+        [Test(Description = "TryParseDecimal should return false when the given value is empty or blank.")]
+        public void TryParseDecimal_ValueIsEmptyOrWhitespace_ShouldReturnFalse()
         {
             var parser = new ValueParser();
 
             parser
-                .Invoking(a => a.TryParseDecimal("", NumberStyles.Any, new CultureInfo("en-US"), out var result))
+                .TryParseDecimal("", NumberStyles.Any, new CultureInfo("en-US"), out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
 
             parser
-                .Invoking(a => a.TryParseDecimal(" ", NumberStyles.Any, new CultureInfo("en-US"), out var result))
+                .TryParseDecimal(" ", NumberStyles.Any, new CultureInfo("en-US"), out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
         }
 
         [Test(Description = "TryParseDecimal throw an exception when the given value is null.")]
@@ -259,20 +259,20 @@ namespace ParseTheArgs.Tests.Parsers.Options
             result.Should().Be(LogLevel.Debug);
         }
 
-        [Test(Description = "TryParseEnum throw an exception when the given value is an empty string.")]
-        public void TryParseEnum_ValueIsEmptyOrWhitespace_ShouldThrowException()
+        [Test(Description = "TryParseEnum should return false when the given value is empty or blank.")]
+        public void TryParseEnum_ValueIsEmptyOrWhitespace_ShouldReturnFalse()
         {
             var parser = new ValueParser();
 
             parser
-                .Invoking(a => a.TryParseEnum<LogLevel>("", out var result))
+                .TryParseEnum<LogLevel>("", out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
 
             parser
-                .Invoking(a => a.TryParseEnum<LogLevel>(" ", out var result))
+                .TryParseEnum<LogLevel>(" ", out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
         }
 
         [Test(Description = "TryParseEnum throw an exception when the given value is null.")]
@@ -338,20 +338,20 @@ namespace ParseTheArgs.Tests.Parsers.Options
             result.Should().Be(new Guid("d00a1b24-697b-453e-921c-f10ecebbf2c5"));
         }
 
-        [Test(Description = "TryParseGuid throw an exception when the given value is an empty string.")]
-        public void TryParseGuid_ValueIsEmptyOrWhitespace_ShouldThrowException()
+        [Test(Description = "TryParseGuid should return false when the given value is empty or blank.")]
+        public void TryParseGuid_ValueIsEmptyOrWhitespace_ShouldReturnFalse()
         {
             var parser = new ValueParser();
 
             parser
-                .Invoking(a => a.TryParseGuid("", null, out var result))
+                .TryParseGuid("", null, out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
 
             parser
-                .Invoking(a => a.TryParseGuid(" ", null, out var result))
+                .TryParseGuid(" ", null, out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
         }
 
         [Test(Description = "TryParseGuid throw an exception when the given value is null.")]
@@ -430,20 +430,20 @@ namespace ParseTheArgs.Tests.Parsers.Options
             result.Should().Be(-123L);
         }
 
-        [Test(Description = "TryParseInt64 throw an exception when the given value is an empty string.")]
-        public void TryParseInt64_ValueIsEmptyOrWhitespace_ShouldThrowException()
+        [Test(Description = "TryParseInt64 should return false when the given value is empty or blank.")]
+        public void TryParseInt64_ValueIsEmptyOrWhitespace_ShouldReturnFalse()
         {
             var parser = new ValueParser();
 
             parser
-                .Invoking(a => a.TryParseInt64("", NumberStyles.Any, new CultureInfo("en-US"), out var result))
+                .TryParseInt64("", NumberStyles.Any, new CultureInfo("en-US"), out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
 
             parser
-                .Invoking(a => a.TryParseInt64(" ", NumberStyles.Any, new CultureInfo("en-US"), out var result))
+                .TryParseInt64(" ", NumberStyles.Any, new CultureInfo("en-US"), out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
         }
 
         [Test(Description = "TryParseInt64 throw an exception when the given value is null.")]
@@ -548,20 +548,20 @@ namespace ParseTheArgs.Tests.Parsers.Options
             result.Should().Be(new TimeSpan(23, 59, 00).Negate());
         }
 
-        [Test(Description = "TryParseTimeSpan throw an exception when the given value is an empty string.")]
-        public void TryParseTimeSpan_ValueIsEmptyOrWhitespace_ShouldThrowException()
+        [Test(Description = "TryParseTimeSpan should return false when the given value is empty or blank.")]
+        public void TryParseTimeSpan_ValueIsEmptyOrWhitespace_ShouldReturnFalse()
         {
             var parser = new ValueParser();
 
             parser
-                .Invoking(a => a.TryParseTimeSpan("", null, new CultureInfo("en-US"), TimeSpanStyles.None, out var result))
+                .TryParseTimeSpan("", null, new CultureInfo("en-US"), TimeSpanStyles.None, out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
 
             parser
-                .Invoking(a => a.TryParseTimeSpan(" ", null, new CultureInfo("en-US"), TimeSpanStyles.None, out var result))
+                .TryParseTimeSpan(" ", null, new CultureInfo("en-US"), TimeSpanStyles.None, out _)
                 .Should()
-                .Throw<ArgumentException>();
+                .BeFalse();
         }
 
         [Test(Description = "TryParseTimeSpan throw an exception when the given value is null.")]

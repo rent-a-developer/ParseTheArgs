@@ -95,7 +95,7 @@ namespace ParseTheArgs.Tests.Parsers.Commands
 
             A.CallTo(() => booleanOptionParser.GetHelpText()).Returns("Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam.");
 
-            commandParser.GetHelpText().Should().Be(@"Tool  [--boolean]
+            commandParser.GetHelpText().Should().Be(TestText.WithPlatformLineEndings(@"Tool  [--boolean]
 
 Options:
 --boolean (Optional) Lorem ipsum dolor
@@ -107,7 +107,7 @@ Options:
                      invidunt ut labore
                      et dolore magna
                      aliquyam.
-");
+"));
         }
 
         [Test(Description = "GetHelpText should be return the help text of the command.")]
@@ -139,7 +139,7 @@ Options:
             A.CallTo(() => stringListOptionParser.OptionType).Returns(OptionType.MultiValueOption);
             A.CallTo(() => stringListOptionParser.GetHelpText()).Returns("strings help.");
 
-            commandParser.GetHelpText().Should().Be(@"Tool command1 [--boolean] [--string value] [--strings value value ...]
+            commandParser.GetHelpText().Should().Be(TestText.WithPlatformLineEndings(@"Tool command1 [--boolean] [--string value] [--strings value value ...]
 
 Command1 help text.
 
@@ -150,7 +150,7 @@ Options:
 
 Example usage:
 Command1 example usage
-");
+"));
 
             A.CallTo(() => parser.ProgramName).MustHaveHappened();
 

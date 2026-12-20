@@ -78,7 +78,8 @@ namespace ParseTheArgs.Parsers.Options
             }
             else if (this.isOptionDefaultValueSet)
             {
-                this.TargetProperty.SetValue(parseResult.CommandOptions, this.OptionDefaultValue);
+                var defaultValue = this.OptionDefaultValue;
+                this.TargetProperty.SetValue(parseResult.CommandOptions, defaultValue == null ? null : new List<TOptionValue>(defaultValue));
             }
         }
 

@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace ParseTheArgs.Tokens
 {
@@ -9,6 +10,9 @@ namespace ParseTheArgs.Tokens
     /// </summary>
     public class CommandLineArgumentsTokenizer
     {
+        private static readonly Regex NegativeNumberPattern =
+            new Regex(@"^-[.,]?[0-9][0-9\p{P}\p{Zs}\p{Sc}]*(?:[eE][+-]?[0-9]+)?\z");
+
         /// <summary>
         /// Converts the given command line arguments to a sequence of tokens.
         /// </summary>
@@ -30,10 +34,13 @@ namespace ParseTheArgs.Tokens
             {
                 var argument = argumentsToTokenize[0];
 
-                if (argument.StartsWith("--") || argument.StartsWith("-"))
+                if (argument.StartsWith("-", StringComparison.Ordinal))
                 {
-                    var optionName = argument.StartsWith("--") ? argument.Substring(2) : argument.Substring(1);
-                    var optionValues = argumentsToTokenize.Skip(1).TakeWhile(a => !a.StartsWith("--") && !a.StartsWith("-")).ToList();
+                    var optionName = argument.StartsWith("--", StringComparison.Ordinal) ? argument.Substring(2) : argument.Substring(1);
+                    // Keep the original value so the option parser can apply its number format and styles.
+                    var optionValues = argumentsToTokenize.Skip(1)
+                        .TakeWhile(a => !a.StartsWith("-", StringComparison.Ordinal) || NegativeNumberPattern.IsMatch(a))
+                        .ToList();
 
                     if (optionValues.Count == 0)
                     {
@@ -58,5 +65,6 @@ namespace ParseTheArgs.Tokens
 
             return result;
         }
+
     }
 }

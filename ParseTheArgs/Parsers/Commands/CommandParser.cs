@@ -132,6 +132,7 @@ namespace ParseTheArgs.Parsers.Commands
         /// <typeparam name="TOptionParser">The type of option parser to get or create.</typeparam>
         /// <param name="targetProperty">The target property to get or create the option parser for.</param>
         /// <returns>The option parser of the specified type and for the specified target property.</returns>
+        /// <exception cref="ArgumentException">The generated option name is already in use for this command.</exception>
         public virtual TOptionParser GetOrCreateOptionParser<TOptionParser>(PropertyInfo targetProperty)
             where TOptionParser : OptionParser
         {
@@ -140,6 +141,11 @@ namespace ParseTheArgs.Parsers.Commands
             if (optionParser == null)
             {
                 optionParser = Dependencies.Resolver.Resolve<TOptionParser>(targetProperty, targetProperty.Name.ToCamelCase());
+
+                if (!this.CanOptionParserUseOptionName(optionParser, optionParser.OptionName))
+                {
+                    throw new ArgumentException($"The generated option name '{optionParser.OptionName}' is already in use by another option.", nameof(targetProperty));
+                }
 
                 this.OptionParsers.Add(optionParser);
             }

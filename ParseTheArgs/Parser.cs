@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -312,13 +312,20 @@ namespace ParseTheArgs
         internal virtual CommandParser<TCommandOptions> GetOrCreateCommandParser<TCommandOptions>(String? commandName = null)
             where TCommandOptions : class
         {
-            var commandParser = this.CommandParsers.OfType<CommandParser<TCommandOptions>>().FirstOrDefault(a => String.IsNullOrEmpty(commandName) ? a.IsCommandDefault : a.CommandName == commandName);
+            var isDefaultCommand = String.IsNullOrEmpty(commandName);
+            var commandParser = this.CommandParsers.OfType<CommandParser<TCommandOptions>>()
+                .FirstOrDefault(a => isDefaultCommand ? a.IsCommandDefault : a.CommandName == commandName);
 
             if (commandParser == null)
             {
+                if (isDefaultCommand && this.CommandParsers.Any(a => a.IsCommandDefault))
+                {
+                    throw new InvalidOperationException("A default command with a different options type is already configured.");
+                }
+
                 commandParser = Dependencies.Resolver.Resolve<CommandParser<TCommandOptions>>(this);
 
-                if (String.IsNullOrEmpty(commandName))
+                if (isDefaultCommand)
                 {
                     commandParser.IsCommandDefault = true;
                 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using ParseTheArgs.Extensions;
 using ParseTheArgs.Setup.Commands;
@@ -62,6 +62,7 @@ namespace ParseTheArgs.Setup
         /// </summary>
         /// <typeparam name="TCommandOptions">The type where the values of the options of the command will be stored in.</typeparam>
         /// <returns>An instance of <see cref="DefaultCommandSetup{TCommandOptions}" /> that can be used to configure the command.</returns>
+        /// <exception cref="InvalidOperationException">A default command with a different options type is already configured.</exception>
         public DefaultCommandSetup<TCommandOptions> DefaultCommand<TCommandOptions>() where TCommandOptions : class, new()
         {
             var commandParser = this.parser.GetOrCreateCommandParser<TCommandOptions>();

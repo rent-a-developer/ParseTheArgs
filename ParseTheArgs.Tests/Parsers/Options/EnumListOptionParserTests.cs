@@ -60,12 +60,12 @@ Parameter name: targetProperty");
             parser.EnumValuesHelps.Add(LogLevel.Info, "Info help.");
             parser.EnumValuesHelps.Add(LogLevel.Error, "Error help.");
 
-            parser.GetHelpText().Should().Be(@"Help text for option enums. Possible values: Trace, Debug, Info, Error.
+            parser.GetHelpText().Should().Be(TestText.WithPlatformLineEndings(@"Help text for option enums. Possible values: Trace, Debug, Info, Error.
 Trace: Trace help.
 Debug: Debug help.
 Info: Info help.
 Error: Error help.
-");
+"));
         }
 
         [Test(Description = "GetHelpText should return the text that was set via the OptionHelp property.")]

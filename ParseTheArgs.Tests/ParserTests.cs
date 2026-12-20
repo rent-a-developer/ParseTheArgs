@@ -113,10 +113,10 @@ namespace ParseTheArgs.Tests
             var parser = new Parser();
             parser.ProgramName = "Test";
 
-            parser.GetCommandHelpText("command1", false).Should().Be(@"The command 'command1' is unknown.
+            parser.GetCommandHelpText("command1", false).Should().Be(TestText.WithPlatformLineEndings(@"The command 'command1' is unknown.
 Try the following command to get a list of valid commands:
 Test help
-");
+"));
         }
 
         [Test(Description = "GetCommandHelpText should include the banner text when includeBanner is true.")]
@@ -132,9 +132,9 @@ Test help
             A.CallTo(() => commandParser.CommandName).Returns("command1");
             A.CallTo(() => commandParser.GetHelpText()).Returns("Command1 help text");
 
-            parser.GetCommandHelpText("command1", true).Should().Be(@"Banner text
+            parser.GetCommandHelpText("command1", true).Should().Be(TestText.WithPlatformLineEndings(@"Banner text
 
-Command1 help text");
+Command1 help text"));
         }
 
         [Test(Description = "GetErrorsText should return the error messages of the errors when errors are present.")]
@@ -155,13 +155,13 @@ Command1 help text");
             A.CallTo(() => parseResult.HasErrors).Returns(true);
             A.CallTo(() => parseResult.Errors).Returns(errors.AsReadOnly());
 
-            parser.GetErrorsText(parseResult, false).Should().Be(@"Invalid or missing option(s):
+            parser.GetErrorsText(parseResult, false).Should().Be(TestText.WithPlatformLineEndings(@"Invalid or missing option(s):
 - Error1 message
 - Error2 message
 
 Try the following command to get help:
 Test help command1
-");
+"));
         }
 
         [Test(Description = "GetErrorsText should include the banner text when includeBanner is true.")]
@@ -182,7 +182,7 @@ Test help command1
             A.CallTo(() => parseResult.HasErrors).Returns(true);
             A.CallTo(() => parseResult.Errors).Returns(errors.AsReadOnly());
 
-            parser.GetErrorsText(parseResult, true).Should().Be(@"Banner text
+            parser.GetErrorsText(parseResult, true).Should().Be(TestText.WithPlatformLineEndings(@"Banner text
 
 Invalid or missing option(s):
 - Error1 message
@@ -190,7 +190,7 @@ Invalid or missing option(s):
 
 Try the following command to get help:
 Test help
-");
+"));
         }
 
         [Test(Description = "GetErrorsText should return an empty string when no errors are present.")]
@@ -219,12 +219,12 @@ Test help
             A.CallTo(() => defaultCommandParser.GetHelpText()).Returns("Default command help text");
             parser.CommandParsers.Add(defaultCommandParser);
 
-            parser.GetHelpText(true).Should().Be(@"Banner text
+            parser.GetHelpText(true).Should().Be(TestText.WithPlatformLineEndings(@"Banner text
 
 Default command help text
 Test help
 Prints this help screen.
-");
+"));
         }
 
         [Test(Description = "GetHelpText should return the help texts from the command parsers.")]
@@ -251,7 +251,7 @@ Prints this help screen.
             A.CallTo(() => namedCommandParser2.CommandHelp).Returns("Command2 help text");
             parser.CommandParsers.Add(namedCommandParser2);
 
-            parser.GetHelpText(false).Should().Be(@"Default command help text
+            parser.GetHelpText(false).Should().Be(TestText.WithPlatformLineEndings(@"Default command help text
 Test <command> [options]
 
 Commands:
@@ -263,7 +263,7 @@ Prints this help screen.
 
 Test help <command>
 Prints the help screen for the specified command.
-");
+"));
         }
 
         [Test(Description = "GetOrCreateCommandParser should return the existing command parser when a matching command parser already exists.")]
